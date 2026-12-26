@@ -1,5 +1,4 @@
 Unreleased
-* Keep a row's style on a row that has no cells, such as `set_row_style` on a row after the last cell or between two distant cells, instead of dropping the row from the file (#92).
 * Reject worksheet names that differ only in case, as Excel does.
 * Preserve carriage returns and CRLF line endings in text cells and formulas when reading the workbook back.
 * Ship a `py.typed` marker so type checkers such as mypy and ty use PyExcelerate's inline type hints instead of reporting missing stubs (#242).
@@ -8,6 +7,7 @@ Unreleased
 * Write fractional font sizes such as 10.5pt instead of truncating them to whole points.
 * Write a time on 1900-02-28 on that day instead of on Excel's nonexistent 1900-02-29.
 * Keep border styles that differ only in line style, such as a thick and a dashed top border, instead of writing every such cell with the first one's border.
+* Keep a row's style on a row that has no cells, such as `set_row_style` on a row after the last cell or between two distant cells, instead of dropping the row from the file (#92).
 * Write `numpy.bool_` values, such as those from a boolean DataFrame, as boolean cells instead of the text "True" or "False".
 * Raise an error for worksheet names with the characters `\ / ? * : [ ]`, which Excel does not allow, instead of saving a workbook that Excel and openpyxl cannot open. Set `force_name=True` to skip the check.
 * Replace characters that are illegal in XML in formulas as is done for text cells, so such a formula no longer produces an unreadable XLSX file.
